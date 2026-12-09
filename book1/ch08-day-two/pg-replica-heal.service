@@ -1,0 +1,7 @@
+[Unit]
+Description=Rebuild this Patroni replica if it has stopped streaming
+After=patroni.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pg-replica-heal

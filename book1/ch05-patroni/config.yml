@@ -1,0 +1,58 @@
+# Patroni config for node1 (chapter 5). Edit the lines that differ on node2 and node3 as the chapter says.
+scope: fleet
+namespace: /service/
+name: node1
+
+etcd3:
+  hosts: 10.20.30.11:2379,10.20.30.12:2379,10.20.30.13:2379
+
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: 10.20.30.11:8008
+  authentication:
+    username: patroni
+    password: CHANGE-ME-patroni
+
+bootstrap:
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+    postgresql:
+      use_pg_rewind: true
+      use_slots: true
+
+postgresql:
+  listen: 0.0.0.0:5432
+  connect_address: 10.20.30.11:5432
+  data_dir: /var/lib/postgresql/18/main
+  config_dir: /etc/postgresql/18/main
+  bin_dir: /usr/lib/postgresql/18/bin
+  pgpass: /var/lib/postgresql/.pgpass-patroni
+  authentication:
+    superuser:
+      username: postgres
+      password: CHANGE-ME-postgres
+    replication:
+      username: replicator
+      password: CHANGE-ME-replicator
+    rewind:
+      username: rewind
+      password: CHANGE-ME-rewind
+  parameters:
+    unix_socket_directories: /var/run/postgresql
+  pg_hba:
+    - local all all peer
+    - host all all 127.0.0.1/32 scram-sha-256
+    - host replication replicator 127.0.0.1/32 scram-sha-256
+    - host replication replicator 10.20.30.11/32 scram-sha-256
+    - host replication replicator 10.20.30.12/32 scram-sha-256
+    - host replication replicator 10.20.30.13/32 scram-sha-256
+    - host postgres rewind 10.20.30.11/32 scram-sha-256
+    - host postgres rewind 10.20.30.12/32 scram-sha-256
+    - host postgres rewind 10.20.30.13/32 scram-sha-256
+    - host appdb app 10.20.30.0/24 scram-sha-256
+
+tags:
+  nofailover: false

@@ -1,0 +1,15 @@
+# Final cluster settings after chapter 6.
+# Apply with: patronictl edit-config fleet --replace cluster-settings.yml
+
+failsafe_mode: true
+loop_wait: 10
+maximum_lag_on_failover: 1048576
+member_slots_ttl: 30min
+postgresql:
+  parameters:
+    wal_keep_size: 2GB
+  use_pg_rewind: true
+  use_slots: true
+retry_timeout: 25
+synchronous_mode: false
+ttl: 60

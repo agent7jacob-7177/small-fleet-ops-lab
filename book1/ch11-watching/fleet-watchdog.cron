@@ -1,0 +1,3 @@
+# Check the Patroni cluster every five minutes (Book 1, chapter 11).
+# Reports: journalctl --identifier fleet-watchdog
+*/5 * * * * fleetwatch /usr/local/bin/fleet-watchdog 2>&1 | logger --tag fleet-watchdog

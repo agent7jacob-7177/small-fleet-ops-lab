@@ -1,0 +1,6 @@
+# Slower timing for Wi-Fi or jittery links.
+# Add these two lines to /etc/default/etcd on node1, node2 and node3,
+# then restart each member one at a time.
+
+ETCD_HEARTBEAT_INTERVAL=500
+ETCD_ELECTION_TIMEOUT=5000

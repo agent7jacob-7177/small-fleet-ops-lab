@@ -1,0 +1,2 @@
+# Copy to ~/.pgpass, mode 600. Use your own password.
+*:5432:appdb:app:CHANGE-ME-app

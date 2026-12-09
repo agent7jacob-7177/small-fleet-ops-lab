@@ -1,0 +1,9 @@
+# Copy to ~/.config/patroni/patronictl.yaml, mode 600.
+scope: fleet
+namespace: /service/
+etcd3:
+  hosts: 10.20.30.11:2379,10.20.30.12:2379,10.20.30.13:2379
+restapi:
+  authentication:
+    username: patroni
+    password: CHANGE-ME-patroni

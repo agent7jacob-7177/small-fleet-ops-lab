@@ -1,0 +1,58 @@
+#!/bin/bash
+# pg-node: take this machine's member of the Patroni cluster out of
+# service, and bring it back. Run it with sudo.
+#   pg-node out   if this member leads, switch over first; then stop
+#                 Patroni and PostgreSQL. Refused unless two other
+#                 members are running.
+#   pg-node in    start Patroni; wait until this member streams or leads
+set -euo pipefail
+CONFIG=/etc/patroni/config.yml
+SCOPE=$(awk '$1 == "scope:" {print $2}' "$CONFIG")
+ME=$(awk '$1 == "name:" {print $2}' "$CONFIG")
+
+members() {  # one line per member: name, role, state
+  patronictl --config-file "$CONFIG" list --format json | python3 -c '
+import json, sys
+for m in json.load(sys.stdin):
+    print(m["Member"], m["Role"], m["State"].replace(" ", "_"))'
+}
+leader() { members | awk '$2 == "Leader" {print $1}'; }
+state() { members | awk -v me="$ME" '$1 == me {print $3}'; }
+
+case "${1:-}" in
+out)
+  others=$(members | awk -v me="$ME" \
+    '$1 != me && ($3 == "running" || $3 == "streaming")' | wc --lines)
+  if [ "$others" -lt 2 ]; then
+    echo "only $others other member(s) running: $ME stays in" >&2
+    exit 1
+  fi
+  if [ "$(leader)" = "$ME" ]; then
+    echo "$ME is the leader: switching over"
+    patronictl --config-file "$CONFIG" switchover "$SCOPE" \
+      --leader "$ME" --force
+    for _ in $(seq 30); do
+      new=$(leader)
+      if [ -n "$new" ] && [ "$new" != "$ME" ]; then break; fi
+      sleep 2
+    done
+    if [ -z "$new" ] || [ "$new" = "$ME" ]; then
+      echo "the switchover did not finish: $ME keeps running" >&2
+      exit 1
+    fi
+    echo "new leader: $new"
+  fi
+  systemctl stop patroni
+  echo "Patroni and PostgreSQL stopped on $ME" ;;
+in)
+  systemctl start patroni
+  for _ in $(seq 45); do
+    now=$(state)
+    if [ "$now" = streaming ] || [ "$(leader)" = "$ME" ]; then break; fi
+    sleep 2
+  done
+  echo "$ME is ${now:-absent}" ;;
+*)
+  echo "usage: pg-node out|in" >&2
+  exit 2 ;;
+esac

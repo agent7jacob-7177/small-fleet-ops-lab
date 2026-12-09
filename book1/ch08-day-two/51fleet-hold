@@ -1,0 +1,6 @@
+// The database packages are upgraded by hand, one machine at a time.
+Unattended-Upgrade::Package-Blacklist {
+    "postgresql-";
+    "patroni";
+    "etcd-";
+};

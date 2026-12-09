@@ -1,0 +1,81 @@
+#!/bin/bash
+# fleet-watchdog: check the Patroni cluster "fleet" and its etcd.
+# Prints nothing while all is well. A problem is printed when two runs
+# in a row have seen it, and once more when it has gone. A new leader
+# is printed at once. Needs curl, jq and etcdctl.
+PATH=/usr/local/bin:/usr/bin:/bin
+export LC_ALL=C
+MEMBERS="node1 node2 node3"
+ETCD=http://node1:2379,http://node2:2379,http://node3:2379
+MAX_LAG=1048576
+STATE=/var/lib/fleet-watchdog
+
+[ -e "$STATE/paused" ] && exit 0
+now=$(mktemp "$STATE/now.XXXXXX")
+problem() { echo "$*" >> "$now"; }
+
+# 1. Every member: does Patroni answer, and is PostgreSQL running?
+for m in $MEMBERS; do
+  code=$(curl --silent --max-time 5 --output /dev/null \
+    --write-out '%{http_code}' "http://$m:8008/health")
+  case $code in
+    200) ;;
+    000) problem "$m: Patroni does not answer" ;;
+    *) problem "$m: PostgreSQL is not running" ;;
+  esac
+done
+
+# 2. The cluster as Patroni sees it, from the first member that answers.
+cluster=""
+for m in $MEMBERS; do
+  cluster=$(curl --silent --fail --max-time 5 \
+    "http://$m:8008/cluster") && break
+done
+q() { jq --raw-output "$@" <<< "$cluster"; }
+leader=""
+if [ -z "$cluster" ]; then
+  problem "cluster: no member answers"
+else
+  leader=$(q '.members[] | select(.role == "leader")
+    | "\(.name) on timeline \(.timeline)"')
+  [ -n "$leader" ] || problem "cluster: no leader, writes are refused"
+  [ "$(q '.pause // false')" = true ] &&
+    problem "cluster: paused, no automatic failover"
+  for m in $MEMBERS; do
+    [ -n "$(q --arg m "$m" '.members[] | select(.name == $m) | .name')" ] ||
+      problem "$m: missing from the cluster"
+  done
+  q --argjson max "$MAX_LAG" '.members[] | select(.role != "leader")
+    | if .state != "streaming" then "\(.name): replica is not streaming"
+      elif (.lag | type) != "number" or .lag > $max
+      then "\(.name): replica is too far behind to be promoted"
+      else empty end' |
+    while read -r line; do problem "$line"; done
+fi
+
+# 3. etcd: every member should be healthy; two are a quorum.
+health=$(etcdctl --endpoints="$ETCD" --command-timeout=5s \
+  endpoint health 2>&1)
+grep --only-matching '^[^ ]* is unhealthy' <<< "$health" |
+  while read -r endpoint rest; do problem "etcd $endpoint is unhealthy"; done
+[ "$(grep --count ' is healthy' <<< "$health")" -ge 2 ] ||
+  problem "etcd: fewer than two members healthy, no quorum"
+
+# 4. Compare with the last run and print what has changed.
+sort --unique --output "$now" "$now"
+touch "$STATE/seen" "$STATE/reported"
+comm -12 "$now" "$STATE/seen" | comm -23 - "$STATE/reported" |
+  sed 's/^/PROBLEM: /'
+comm -23 "$STATE/reported" "$now" | sed 's/^/RESOLVED: /'
+sort --unique <(comm -12 "$STATE/reported" "$now") \
+  <(comm -12 "$now" "$STATE/seen") > "$STATE/reported.new"
+mv "$STATE/reported.new" "$STATE/reported"
+mv "$now" "$STATE/seen"
+if [ -n "$leader" ]; then
+  last=$(cat "$STATE/leader" 2>/dev/null)
+  [ -n "$last" ] && [ "$leader" != "$last" ] &&
+    echo "NOTICE: the leader is now $leader, was $last"
+  echo "$leader" > "$STATE/leader"
+fi
+date --iso-8601=seconds > "$STATE/last-run"
+exit 0

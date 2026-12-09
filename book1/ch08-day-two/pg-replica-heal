@@ -1,0 +1,39 @@
+#!/bin/bash
+# pg-replica-heal: rebuild this replica from the leader when it has not
+# been streaming at three checks in a row. Run by pg-replica-heal.timer.
+# Does nothing on the leader, when there is no leader, or while paused.
+set -uo pipefail
+CONFIG=/etc/patroni/config.yml
+COUNT=/var/lib/pg-replica-heal/count
+LIMIT=3
+SCOPE=$(awk '$1 == "scope:" {print $2}' "$CONFIG")
+ME=$(awk '$1 == "name:" {print $2}' "$CONFIG")
+mkdir --parents "$(dirname "$COUNT")"
+
+healthy() { echo 0 > "$COUNT"; exit 0; }
+
+systemctl is-active --quiet patroni || healthy
+IFS=$'\t' read -r ROLE STATE LEADER PAUSED < <(
+  curl --silent --max-time 5 http://127.0.0.1:8008/cluster | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+me = next((m for m in d["members"] if m["name"] == sys.argv[1]), {})
+leader = any(m["role"] == "leader" for m in d["members"])
+print(me.get("role", "absent"), me.get("state", "absent"),
+      "yes" if leader else "no", "yes" if d.get("pause") else "no",
+      sep="\t")' "$ME")
+[ -n "${ROLE:-}" ] || exit 0  # no answer from Patroni: try next time
+
+if [ "$PAUSED" = yes ] || [ "$LEADER" = no ] || [ "$ROLE" = leader ]; then
+  healthy
+fi
+case "$STATE" in streaming|starting|"creating replica") healthy ;; esac
+
+n=$(( $(cat "$COUNT" 2>/dev/null || echo 0) + 1 ))
+echo "$n" > "$COUNT"
+echo "$ME is $ROLE and $STATE, check $n of $LIMIT"
+if [ "$n" -ge "$LIMIT" ]; then
+  echo "rebuilding $ME from the leader"
+  patronictl --config-file "$CONFIG" reinit "$SCOPE" "$ME" \
+    --force --wait && echo 0 > "$COUNT"
+fi
