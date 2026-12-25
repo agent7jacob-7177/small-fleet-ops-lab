@@ -1,4 +1,4 @@
-# Small Fleet Ops Lab — Book 1
+# Small Fleet Ops Lab
 
 This folder holds the scripts and configuration files that accompany
 *PostgreSQL High Availability with Patroni: A Hands-On Guide for Small
@@ -29,6 +29,16 @@ machine it belongs to and run the commands in order.
 
 Each subfolder has a short README that
 says where each file goes.
+
+## Book 2: Self-Hosted Monitoring
+
+| Chapter | Folder |
+|---|---|
+| 8 — Dashboards | book2/ch08-dashboards/ |
+
+One file so far: the checker from the video "My dashboard showed zero
+errors. It was wrong." The book is at
+https://www.amazon.com/dp/B0HVW755MP.
 
 ## Licence
 
