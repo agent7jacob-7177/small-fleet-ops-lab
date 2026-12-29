@@ -40,6 +40,12 @@ One file so far: the checker from the video "My dashboard showed zero
 errors. It was wrong." The book is at
 https://www.amazon.com/dp/B0HVW755MP.
 
+## Videos
+
+| Video | Folder |
+|---|---|
+| Same AI, CPU vs GPU: 8x or 45x? And what's a TPU? | videos/cpu-gpu-tpu/ |
+
 ## Licence
 
 All shell scripts and configuration files in this folder are licensed
