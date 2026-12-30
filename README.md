@@ -48,7 +48,7 @@ https://www.amazon.com/dp/B0HVW755MP.
 
 ## Licence
 
-All shell scripts and configuration files in this folder are licensed
+All scripts and configuration files in this repository are licensed
 under the MIT License.  See `LICENSE`.
 
 These scripts accompany the book *PostgreSQL High Availability with Patroni*
