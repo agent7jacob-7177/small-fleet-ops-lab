@@ -102,7 +102,7 @@ def main():
                 # A bare environment and an own lock folder: a Hermes already running here, with its chat
                 # accounts, is neither used nor disturbed.
                 env = {k: os.environ[k] for k in ("USER", "LANG") if k in os.environ}
-                env.update(BIN_DIR=os.path.abspath(a.bin_dir), HOMES=str(homes[e].parent), HOME=str(homes[e] / "user"), HERMES_HOME=str(homes[e]), HERMES_GATEWAY_LOCK_DIR=str(homes[e] / "locks"), PATH=f"{a.bin_dir}:/usr/bin:/bin", LIGHTPANDA_DISABLE_TELEMETRY="true")
+                env.update(BIN_DIR=os.path.abspath(a.bin_dir), HOMES=str(homes[e].parent), HOME=str(homes[e] / "user"), HERMES_HOME=str(homes[e]), HERMES_GATEWAY_LOCK_DIR=str(homes[e] / "locks"), PATH=f"{os.path.abspath(a.bin_dir)}:/usr/bin:/bin", LIGHTPANDA_DISABLE_TELEMETRY="true")
                 while True:  # the model shares its GPU: wait for it, and repeat a run it left halfway
                     while not model_up(a.model_url):
                         time.sleep(5)

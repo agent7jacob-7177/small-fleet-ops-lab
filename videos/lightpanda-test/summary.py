@@ -9,7 +9,7 @@ import sys
 d = pathlib.Path(sys.argv[1])
 load = lambda n: json.loads((d / n).read_text()) if (d / n).exists() else []
 
-print("Speed: 300 local pages, median of the rounds")
+print("Speed on local pages, median of the rounds")
 r = load("speed.json")
 for w in sorted({x["workers"] for x in r}):
     for s in ("chrome", "chrome-lean", "lightpanda"):
