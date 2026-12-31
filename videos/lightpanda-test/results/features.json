@@ -1,0 +1,650 @@
+[
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "login form",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "login form",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "login form",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "dropdown",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "dropdown",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "dropdown",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "hover menu",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "hover menu",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "hover menu",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "alert box",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "alert box",
+  "result": false
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "alert box",
+  "result": false
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "page in a frame",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "page in a frame",
+  "result": false
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "page in a frame",
+  "result": false
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "new tab",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "new tab",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "new tab",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "file upload",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "file upload",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "file upload",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "endless scroll",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "endless scroll",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "endless scroll",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "shadow DOM",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "shadow DOM",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "shadow DOM",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "drag and drop",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "drag and drop",
+  "result": false
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "drag and drop",
+  "result": false
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "draw on a canvas",
+  "result": true
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "draw on a canvas",
+  "result": false
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "draw on a canvas",
+  "result": false
+ },
+ {
+  "rep": 1,
+  "setup": "chrome",
+  "name": "screenshot",
+  "result": "288641 bytes"
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda",
+  "name": "screenshot",
+  "result": "95249 bytes"
+ },
+ {
+  "rep": 1,
+  "setup": "lightpanda-all",
+  "name": "screenshot",
+  "result": "158517 bytes"
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "login form",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "login form",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "login form",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "dropdown",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "dropdown",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "dropdown",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "hover menu",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "hover menu",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "hover menu",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "alert box",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "alert box",
+  "result": false
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "alert box",
+  "result": false
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "page in a frame",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "page in a frame",
+  "result": false
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "page in a frame",
+  "result": false
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "new tab",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "new tab",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "new tab",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "file upload",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "file upload",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "file upload",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "endless scroll",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "endless scroll",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "endless scroll",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "shadow DOM",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "shadow DOM",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "shadow DOM",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "drag and drop",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "drag and drop",
+  "result": false
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "drag and drop",
+  "result": false
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "draw on a canvas",
+  "result": true
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "draw on a canvas",
+  "result": false
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "draw on a canvas",
+  "result": false
+ },
+ {
+  "rep": 2,
+  "setup": "chrome",
+  "name": "screenshot",
+  "result": "288641 bytes"
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda",
+  "name": "screenshot",
+  "result": "95249 bytes"
+ },
+ {
+  "rep": 2,
+  "setup": "lightpanda-all",
+  "name": "screenshot",
+  "result": "158517 bytes"
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "login form",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "login form",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "login form",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "dropdown",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "dropdown",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "dropdown",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "hover menu",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "hover menu",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "hover menu",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "alert box",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "alert box",
+  "result": false
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "alert box",
+  "result": false
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "page in a frame",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "page in a frame",
+  "result": false
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "page in a frame",
+  "result": false
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "new tab",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "new tab",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "new tab",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "file upload",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "file upload",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "file upload",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "endless scroll",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "endless scroll",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "endless scroll",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "shadow DOM",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "shadow DOM",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "shadow DOM",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "drag and drop",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "drag and drop",
+  "result": false
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "drag and drop",
+  "result": false
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "draw on a canvas",
+  "result": true
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "draw on a canvas",
+  "result": false
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "draw on a canvas",
+  "result": false
+ },
+ {
+  "rep": 3,
+  "setup": "chrome",
+  "name": "screenshot",
+  "result": "192700 bytes"
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda",
+  "name": "screenshot",
+  "result": "95249 bytes"
+ },
+ {
+  "rep": 3,
+  "setup": "lightpanda-all",
+  "name": "screenshot",
+  "result": "201319 bytes"
+ }
+]
