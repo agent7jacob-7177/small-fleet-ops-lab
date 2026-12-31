@@ -1,0 +1,332 @@
+[
+ {
+  "rep": 1,
+  "task": "crate",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "1.0.230",
+  "seconds": 33.5,
+  "calls": {
+   "browser_exec": 2
+  }
+ },
+ {
+  "rep": 1,
+  "task": "crate",
+  "engine": "auto",
+  "ok": true,
+  "answer": "v1.0.230",
+  "seconds": 30.1,
+  "calls": {
+   "browser_exec": 2
+  }
+ },
+ {
+  "rep": 1,
+  "task": "release",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "1.0.11",
+  "seconds": 17.4,
+  "calls": {
+   "browser_exec": 2
+  }
+ },
+ {
+  "rep": 1,
+  "task": "release",
+  "engine": "auto",
+  "ok": true,
+  "answer": "1.0.11",
+  "seconds": 17.4,
+  "calls": {
+   "browser_exec": 1
+  }
+ },
+ {
+  "rep": 1,
+  "task": "books",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "A Year in Provence \u2026 - \u00a356.88",
+  "seconds": 39.1,
+  "calls": {
+   "browser_exec": 20
+  }
+ },
+ {
+  "rep": 1,
+  "task": "books",
+  "engine": "auto",
+  "ok": true,
+  "answer": "A Year in Provence (Provence #1) - \u00a356.88",
+  "seconds": 24.9,
+  "calls": {
+   "browser_exec": 9
+  }
+ },
+ {
+  "rep": 1,
+  "task": "table",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "251.00",
+  "seconds": 15.9,
+  "calls": {
+   "browser_exec": 1
+  }
+ },
+ {
+  "rep": 1,
+  "task": "table",
+  "engine": "auto",
+  "ok": true,
+  "answer": "251",
+  "seconds": 13.0,
+  "calls": {
+   "browser_exec": 1
+  }
+ },
+ {
+  "rep": 1,
+  "task": "shop",
+  "engine": "lightpanda",
+  "ok": false,
+  "answer": "",
+  "seconds": 53.9,
+  "calls": {
+   "browser_exec": 40
+  }
+ },
+ {
+  "rep": 1,
+  "task": "shop",
+  "engine": "auto",
+  "ok": false,
+  "answer": "",
+  "seconds": 74.5,
+  "calls": {
+   "browser_exec": 40
+  }
+ },
+ {
+  "rep": 2,
+  "task": "crate",
+  "engine": "auto",
+  "ok": true,
+  "answer": "v1.0.230",
+  "seconds": 11.4,
+  "calls": {
+   "browser_exec": 2
+  }
+ },
+ {
+  "rep": 2,
+  "task": "crate",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "1.0.230",
+  "seconds": 12.2,
+  "calls": {
+   "browser_exec": 2
+  }
+ },
+ {
+  "rep": 2,
+  "task": "release",
+  "engine": "auto",
+  "ok": true,
+  "answer": "1.0.11",
+  "seconds": 15.2,
+  "calls": {
+   "browser_exec": 1
+  }
+ },
+ {
+  "rep": 2,
+  "task": "release",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "1.0.11",
+  "seconds": 14.3,
+  "calls": {
+   "browser_exec": 2
+  }
+ },
+ {
+  "rep": 2,
+  "task": "books",
+  "engine": "auto",
+  "ok": true,
+  "answer": "A Year in Provence (Provence #1) - \u00a356.88",
+  "seconds": 29.2,
+  "calls": {
+   "browser_exec": 12
+  }
+ },
+ {
+  "rep": 2,
+  "task": "books",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "A Year in Provence - \u00a356.88",
+  "seconds": 24.0,
+  "calls": {
+   "browser_exec": 12
+  }
+ },
+ {
+  "rep": 2,
+  "task": "table",
+  "engine": "auto",
+  "ok": true,
+  "answer": "251",
+  "seconds": 12.5,
+  "calls": {
+   "browser_exec": 1
+  }
+ },
+ {
+  "rep": 2,
+  "task": "table",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "$251.00",
+  "seconds": 12.5,
+  "calls": {
+   "browser_exec": 2
+  }
+ },
+ {
+  "rep": 2,
+  "task": "shop",
+  "engine": "auto",
+  "ok": true,
+  "answer": "$43.18",
+  "seconds": 36.3,
+  "calls": {
+   "browser_exec": 20
+  }
+ },
+ {
+  "rep": 2,
+  "task": "shop",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "$43.18",
+  "seconds": 34.0,
+  "calls": {
+   "browser_exec": 23
+  }
+ },
+ {
+  "rep": 3,
+  "task": "crate",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "1.0.230",
+  "seconds": 10.6,
+  "calls": {
+   "browser_exec": 2
+  }
+ },
+ {
+  "rep": 3,
+  "task": "crate",
+  "engine": "auto",
+  "ok": true,
+  "answer": "1.0.230",
+  "seconds": 11.7,
+  "calls": {
+   "browser_exec": 2
+  }
+ },
+ {
+  "rep": 3,
+  "task": "release",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "1.0.11",
+  "seconds": 14.8,
+  "calls": {
+   "browser_exec": 1
+  }
+ },
+ {
+  "rep": 3,
+  "task": "release",
+  "engine": "auto",
+  "ok": true,
+  "answer": "1.0.11",
+  "seconds": 13.7,
+  "calls": {
+   "browser_exec": 1
+  }
+ },
+ {
+  "rep": 3,
+  "task": "books",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "A Year in Provence (Provence #1) - \u00a356.88",
+  "seconds": 24.8,
+  "calls": {
+   "browser_exec": 12
+  }
+ },
+ {
+  "rep": 3,
+  "task": "books",
+  "engine": "auto",
+  "ok": true,
+  "answer": "A Year in Provence (Provence #1) - \u00a356.88",
+  "seconds": 41.0,
+  "calls": {
+   "browser_exec": 22
+  }
+ },
+ {
+  "rep": 3,
+  "task": "table",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "251.00",
+  "seconds": 13.5,
+  "calls": {
+   "browser_exec": 4
+  }
+ },
+ {
+  "rep": 3,
+  "task": "table",
+  "engine": "auto",
+  "ok": true,
+  "answer": "251.00",
+  "seconds": 12.2,
+  "calls": {
+   "browser_exec": 1
+  }
+ },
+ {
+  "rep": 3,
+  "task": "shop",
+  "engine": "lightpanda",
+  "ok": true,
+  "answer": "$43.18",
+  "seconds": 30.8,
+  "calls": {
+   "browser_exec": 20
+  }
+ },
+ {
+  "rep": 3,
+  "task": "shop",
+  "engine": "auto",
+  "ok": false,
+  "answer": "",
+  "seconds": 63.4,
+  "calls": {
+   "browser_exec": 40
+  }
+ }
+]

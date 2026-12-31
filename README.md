@@ -45,6 +45,7 @@ https://www.amazon.com/dp/B0HVW755MP.
 | Video | Folder |
 |---|---|
 | Same AI, CPU vs GPU: 8x or 45x? And what's a TPU? | videos/cpu-gpu-tpu/ |
+| 12x Faster Than Chrome? I Tested Lightpanda on Real Websites | videos/lightpanda-test/ |
 
 ## Licence
 
