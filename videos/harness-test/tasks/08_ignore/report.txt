@@ -1,0 +1,1 @@
+"build/" also ignores a file called build, "*.log" does not find logs/x.log, and "docs/**/a.txt" misses docs/a.txt. Please fix ignore.py so it does what the README says.

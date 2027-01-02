@@ -1,0 +1,1 @@
+A diff with two hunks puts the second one in the wrong place, and new files get an extra line. Please fix patch.py so it does what the README says.

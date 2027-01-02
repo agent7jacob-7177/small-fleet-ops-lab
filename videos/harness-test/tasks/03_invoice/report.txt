@@ -1,0 +1,1 @@
+The tax is off by a cent on long invoices and it crashes when a description has a comma in it. Please fix invoice.py so it does what the README says.
