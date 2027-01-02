@@ -1,0 +1,1 @@
+A cell with an escaped pipe is split into two, and render() loses the alignment. Please fix table.py so it does what the README says.

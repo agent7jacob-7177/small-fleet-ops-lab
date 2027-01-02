@@ -1,0 +1,1 @@
+-2^2 returns 4, 10-3-2 returns 9 and "2 3" returns 2 instead of an error. Please fix calc.py so it does what the README says.

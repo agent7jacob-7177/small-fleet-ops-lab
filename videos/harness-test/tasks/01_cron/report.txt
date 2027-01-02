@@ -1,0 +1,1 @@
+My weekend job "0 9 * * 6-7" does not run on Sunday, and "0 0 1 * 1" only fires when the 1st is a Monday. Please fix cron.py so it does what the README says.

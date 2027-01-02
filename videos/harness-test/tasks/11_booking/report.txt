@@ -1,0 +1,1 @@
+A meeting from 10 to 11 blocks one from 11 to 12, and cancelling the middle of a booking removes all of it. Please fix booking.py so it does what the README says.

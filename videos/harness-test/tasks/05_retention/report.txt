@@ -1,0 +1,1 @@
+In January it deleted the December monthly backup, and after a two-month break it deleted everything. Please fix retention.py so it does what the README says.

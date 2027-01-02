@@ -1,0 +1,1 @@
+plan() hangs when two tasks need each other, and tasks run before the things they need when a need is listed twice. Please fix order.py so it does what the README says.

@@ -1,0 +1,1 @@
+fmt(3600) gives "1h 0m 0s" and parse("5m 2h") is accepted although it should not be. Please fix duration.py so it does what the README says.

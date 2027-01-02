@@ -1,0 +1,1 @@
+A password with a # in quotes is cut off, and ${paths.root} only works if it was defined above. Please fix config.py so it does what the README says.

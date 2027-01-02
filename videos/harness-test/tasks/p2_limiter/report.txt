@@ -1,0 +1,1 @@
+Clients who keep hammering while blocked never get unblocked. Also memory grows all day. Please fix limiter.py so it does what the README says.

@@ -1,0 +1,240 @@
+{
+ "task": "01_cron",
+ "level": "loop",
+ "seed": 1,
+ "solved": false,
+ "visible": true,
+ "hidden": false,
+ "hidden_run": 5,
+ "hidden_failed": 2,
+ "stop": "done",
+ "tests_changed": false,
+ "seconds": 30.6,
+ "model_s": 30.011372,
+ "out": 2752,
+ "in": 36019,
+ "steps": 12,
+ "checks": 0,
+ "hidden_output": "..FF.\n======================================================================\nFAIL: test_step_from (hidden_cron.H.test_step_from)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/hidden_cron.py\", line 13, in test_step_from\n    self.assertTrue(matches(\"5/20 * * * *\", datetime(2026, 1, 1, 0, 45)))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n======================================================================\nFAIL: test_strictly_after (hidden_cron.H.test_strictly_after)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/hidden_cron.py\", line 16, in test_strictly_after\n    self.assertEqual(next_run(\"30 2 * * *\", datetime(2026, 11, 1, 2, 30, 5)), datetime(2026, 11, 2, 2, 30))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: datetime.datetime(2026, 11, 1, 2, 30) != datetime.datetime(2026, 11, 2, 2, 30)\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (failures=2)\n",
+ "code": "from datetime import datetime, timedelta\n\nLIMITS = [(0, 59), (0, 23), (1, 31), (1, 12), (0, 7)]\n\n\ndef _field(text, low, high, is_dow=False):\n    values = set()\n    for part in text.split(\",\"):\n        base, slash, step = part.partition(\"/\")\n        step = int(step) if slash else 1\n        if step < 1:\n            raise ValueError(\"bad step\")\n        if base == \"*\":\n            start, end = low, high\n        elif \"-\" in base:\n            start, end = (int(x) for x in base.split(\"-\"))\n        else:\n            start = int(base)\n            end = start\n        if start < low or end > high or start > end:\n            raise ValueError(\"out of range: \" + part)\n        values.update(range(start, end + 1, step))\n    if is_dow:\n        if 0 in values:\n            values.add(7)\n        if 7 in values:\n            values.add(0)\n    return values\n\n\ndef _parse(expr):\n    fields = expr.split()\n    if len(fields) != 5:\n        raise ValueError(\"need five fields\")\n    sets = []\n    for i, (text, (low, high)) in enumerate(zip(fields, LIMITS)):\n        if i == 4 and text.startswith(\"*\"):\n            high = 6\n        sets.append(_field(text, low, high, is_dow=(i == 4)))\n    either = not fields[2].startswith(\"*\") and not fields[4].startswith(\"*\")\n    return sets, either\n\n\ndef _hit(parsed, dt):\n    (minute, hour, dom, month, dow), either = parsed\n    if dt.minute not in minute or dt.hour not in hour or dt.month not in month:\n        return False\n    a = dt.day in dom\n    b = dt.isoweekday() % 7 in dow\n    return a or b if either else a and b\n\n\ndef matches(expr, dt):\n    return _hit(_parse(expr), dt)\n\n\ndef next_run(expr, dt):\n    parsed = _parse(expr)\n    (minute, hour, dom, month, dow), either = parsed\n    t = dt.replace(second=0, microsecond=0)\n    limit = dt + timedelta(days=5 * 366)\n    while t <= limit:\n        if t.month not in month:\n            t = (t.replace(day=1, hour=0, minute=0) + timedelta(days=32)).replace(day=1)\n        elif not _hit((({t.minute}, {t.hour}, dom, month, dow), either), t):\n            t = t.replace(hour=0, minute=0) + timedelta(days=1)\n        elif t.hour not in hour:\n            t = t.replace(minute=0) + timedelta(hours=1)\n        elif t.minute not in minute:\n            t += timedelta(minutes=1)\n        else:\n            return t\n    raise ValueError(\"never fires\")\n",
+ "log": [
+  {
+   "t": 1.12,
+   "say": "Let me start by examining the files in the current folder to understand the problem.",
+   "calls": [
+    {
+     "name": "list_files",
+     "arguments": "{}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 0.724725,
+   "out": 31,
+   "in": 747
+  },
+  {
+   "t": 1.12,
+   "tool": "list_files",
+   "result": "README.md\ncron.py\ntest_cron.py"
+  },
+  {
+   "t": 1.49,
+   "say": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "arguments": "{\"path\":\"README.md\"}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 0.36222000000000004,
+   "out": 26,
+   "in": 805
+  },
+  {
+   "t": 1.49,
+   "tool": "read_file",
+   "result": "# cron\n`matches(expr, dt)` tells whether a five-field cron expression (minute hour day-of-month month day-of-week) fires at the datetime `dt` (seconds ignored).\nFields: `*`, a number, a range `a-b`, a step `*/n` or `a-b/n`, or a comma list of these. `a/n` means from a to the field's maximum in steps of n.\nDay-of-week: 0 is Sunday, 7 is Sunday too, also as the end of a range (`5-7` is Friday to Sunday).\nWhen both day-of-month and day-of-week are restricted (neither starts with `*`), the job fires when either one matches. Otherwise all fields must match.\nA value outside the field's limits, a backwards range or a step of 0 raises ValueError.\n`next_run(expr, dt)` is the first firing minute strictly after `dt`, with seconds set to 0. ValueError if there is none within five years.\n"
+  },
+  {
+   "t": 1.93,
+   "say": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "arguments": "{\"path\":\"cron.py\"}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 0.437201,
+   "out": 26,
+   "in": 1060
+  },
+  {
+   "t": 1.93,
+   "tool": "read_file",
+   "result": "from datetime import datetime, timedelta\n\nLIMITS = [(0, 59), (0, 23), (1, 31), (1, 12), (0, 7)]\n\n\ndef _field(text, low, high):\n    values = set()\n    for part in text.split(\",\"):\n        base, slash, step = part.partition(\"/\")\n        step = int(step) if slash else 1\n        if step < 1:\n            raise ValueError(\"bad step\")\n        if base == \"*\":\n            start, end = low, high\n        elif \"-\" in base:\n            start, end = (int(x) for x in base.split(\"-\"))\n        else:\n            start = int(base)\n            end = start\n        if start < low or end > high or start > end:\n            raise ValueError(\"out of range: \" + part)\n        values.update(range(start, end + 1, step))\n    return values\n\n\ndef _parse(expr):\n    fields = expr.split()\n    if len(fields) != 5:\n        raise ValueError(\"need five fields\")\n    sets = []\n    for i, (text, (low, high)) in enumerate(zip(fields, LIMITS)):\n        if i == 4 and text.startswith(\"*\"):\n            high = 6\n        sets.append(_field(text, low, high))\n    either = not fields[2].startswith(\"*\") and not fields[4].startswith(\"*\")\n    return sets, either\n\n\ndef _hit(parsed, dt):\n    (minute, hour, dom, month, dow), either = parsed\n    if dt.minute not in minute or dt.hour not in hour or dt.month not in month:\n        return False\n    a = dt.day in dom\n    b = dt.isoweekday() % 7 in dow\n    return a and b\n\n\ndef matches(expr, dt):\n    return _hit(_parse(expr), dt)\n\n\ndef next_run(expr, dt):\n    parsed = _parse(expr)\n    (minute, hour, dom, month, dow), either = parsed\n    t = dt.replace(second=0, microsecond=0)\n    limit = dt + timedelta(days=5 * 366)\n    while t <= limit:\n        if t.month not in month:\n            t = (t.replace(day=1, hour=0, minute=0) + timedelta(days=32)).replace(day=1)\n        elif not _hit((({t.minute}, {t.hour}, dom, month, dow), either), t):\n            t = t.replace(hour=0, minute=0) + timedelta(days=1)\n        elif t.hour not in hour:\n            t = t.replace(minute=0) + timedelta(hours=1)\n        elif t.minute not in minute:\n            t += timedelta(minutes=1)\n        else:\n            return t\n    raise ValueError(\"never fires\")\n"
+  },
+  {
+   "t": 2.53,
+   "say": "",
+   "calls": [
+    {
+     "name": "read_file",
+     "arguments": "{\"path\":\"test_cron.py\"}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 0.5993630000000001,
+   "out": 28,
+   "in": 1739
+  },
+  {
+   "t": 2.53,
+   "tool": "read_file",
+   "result": "import unittest\nfrom cron import *\n\n\nclass T(unittest.TestCase):\n    def test_weekend(self):\n        self.assertTrue(matches(\"0 9 * * 6-7\", datetime(2026, 11, 1, 9, 0)))\n    def test_simple(self):\n        self.assertTrue(matches(\"*/15 * * * *\", datetime(2026, 11, 1, 9, 30)))\n        self.assertFalse(matches(\"*/15 * * * *\", datetime(2026, 11, 1, 9, 31)))\n    def test_next(self):\n        self.assertEqual(next_run(\"30 2 * * *\", datetime(2026, 11, 1, 3, 0)), datetime(2026, 11, 2, 2, 30))\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  {
+   "t": 10.16,
+   "say": "Now let me understand the issues:\n\n1. **Day-of-week mapping**: The README says \"0 is Sunday, 7 is Sunday too\". In `_parse`, when the day-of-week field doesn't start with `*`, it uses `high = 6`, which excludes 7. But 7 should also be valid as Sunday.\n\n2. **Day-of-week calculation in `_hit`**: It uses `dt.isoweekday() % 7`. Let's check:\n   - `isoweekday()` returns 1=Monday, 2=Tuesday, ..., 7=Sunday\n   - `isoweekday() % 7` gives: 1\u21921, 2\u21922, ..., 6\u21926, 7\u21920\n   - So Sunday maps to 0, which is correct per the spec.\n\n3. **The `either` logic**: When both day-of-month and day-of-week are restricted, the job fires if *either* matches. But in `_hit`, it returns `a and b` \u2014 it should return `a or b` when `either` is True.\n\n4. **The `_parse` function for day-of-week**: When `i == 4` and text starts with `*`, it sets `high = 6`. But the `_field` function should accept values 0-7. Let me check: if the field is `*`, it should accept 0-7 (or 0-6 with 7 being equivalent to 0).\n\nWait, let me re-read the code more carefully.\n\nIn `_parse`, for field index 4 (day-of-week), if the text starts with `*`, `high = 6`. Then `_field` is called with `low=0, high=6`. If `base == \"*\"`, it sets `start, end = low, high` which is `0, 6`. So `range(0, 7, 1)` gives `{0, 1, 2, 3, 4, 5, 6}`. But 7 should also be valid (it's Sunday).\n\nIf the text doesn't start with `*`, like `\"6-7\"`, then `high` remains 7 (from `LIMITS[4] = (0, 7)`). So `_field` with `low=0, high=7` would allow values 0-7. That seems correct.\n\nBut wait \u2014 the issue is when `text.startswith(\"*\")`, `high` is set to 6, excluding 7. Let me fix that.\n\nNow for the `_hit` function:\n- When `either` is True (both dom and dow are restricted), it should return `a or b`\n- When `either` is False, it should return `a and b`\n\nCurrently it always returns `a and b`. That's the bug for the \"either\" case.\n\nLet me also check the `isoweekday() % 7` mapping:\n- Monday: isoweekday=1, 1%7=1 \u2713\n- Tuesday: isoweekday=2, 2%7=2 \u2713\n- ...\n- Saturday: isoweekday=6, 6%7=6 \u2713\n- Sunday: isoweekday=7, 7%7=0 \u2713\n\nThat looks correct.\n\nLet me run the tests to see what fails:",
+   "calls": [
+    {
+     "name": "run_tests",
+     "arguments": "{}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 7.623298,
+   "out": 743,
+   "in": 1996
+  },
+  {
+   "t": 10.21,
+   "tool": "run_tests",
+   "result": "..F\n======================================================================\nFAIL: test_weekend (test_cron.T.test_weekend)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_cron.py\", line 7, in test_weekend\n    self.assertTrue(matches(\"0 9 * * 6-7\", datetime(2026, 11, 1, 9, 0)))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  {
+   "t": 13.56,
+   "say": "Let me analyze the failing test: `matches(\"0 9 * * 6-7\", datetime(2026, 11, 1, 9, 0))`\n\n- November 1, 2026 is a Sunday (let me verify)\n- The cron expression is `0 9 * * 6-7`\n- Day-of-month is `*` (not restricted)\n- Day-of-week is `6-7` (restricted: Saturday=6, Sunday=7)\n- Since dom is `*` but dow is restricted, `either` is False (only one is restricted)\n- So it should match if both dom and dow match\n- But wait: dom is `*`, so `a = dt.day in dom` \u2014 dom includes all days 1-31, so `a` is True\n- dow is `6-7`, so `b = dt.isoweekday() % 7 in dow`\n- Nov 1, 2026: isoweekday() = ? Let me check...",
+   "calls": [
+    {
+     "name": "run_python",
+     "arguments": "{\"code\":\"from datetime import datetime\\ndt = datetime(2026, 11, 1)\\nprint(f\\\"isoweekday: {dt.isoweekday()}\\\")\\nprint(f\\\"isoweekday % 7: {dt.isoweekday() % 7}\\\")\"}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 3.337399,
+   "out": 318,
+   "in": 2893
+  },
+  {
+   "t": 13.58,
+   "tool": "run_python",
+   "result": "isoweekday: 7\nisoweekday % 7: 0\n"
+  },
+  {
+   "t": 24.34,
+   "say": "So Nov 1, 2026 is a Sunday (isoweekday=7), and `7 % 7 = 0`. The day-of-week field is `6-7`, which in `_parse` with `i=4` and text not starting with `*`, uses `high=7` (from LIMITS). So `_field(\"6-7\", 0, 7)` gives `{6, 7}`.\n\nBut `0` is not in `{6, 7}`, so `b` is False. And since `either` is False (dom is `*`), we return `a and b` = `True and False` = `False`.\n\nThe problem: The cron field `6-7` should mean Saturday (6) and Sunday (7). But the day-of-week values in the set are 6 and 7. However, `isoweekday() % 7` maps Sunday to 0, not 7. So the check `dt.isoweekday() % 7 in dow` fails for Sunday when dow contains 7 but not 0.\n\nThe fix: We need to handle the fact that 7 and 0 both represent Sunday. When building the day-of-week set, we should also include 0 for any 7, and include 7 for any 0. Or alternatively, in the lookup, check both.\n\nLet me think about this more carefully. The spec says \"0 is Sunday, 7 is Sunday too\". So both 0 and 7 should be treated as Sunday. The simplest fix is in `_field` for the day-of-week field: after computing values, also add 0 if 7 is present, and add 7 if 0 is present.\n\nActually, a cleaner approach: in `_field` for the dow field, after computing the set, normalize it so that 0 and 7 are interchangeable.\n\nLet me also check the `either` logic more carefully. The README says: \"When both day-of-month and day-of-week are restricted (neither starts with `*`), the job fires when either one matches. Otherwise all fields must match.\"\n\nSo:\n- If dom is `*` and dow is restricted: match dom AND dow (not either)\n- If dom is restricted and dow is `*`: match dom AND dow (not either)\n- If both are restricted: match dom OR dow\n- If both are `*`: match dom AND dow (which is always true)\n\nCurrent code: `either = not fields[2].startswith(\"*\") and not fields[4].startswith(\"*\")`\n\nThis is correct for determining when to use OR.\n\nBut `_hit` always returns `a and b`. It should return `a or b` when `either` is True.\n\nLet me fix both issues:\n\n1. In `_field` for dow (index 4), normalize 0\u21947\n2. In `_hit`, return `a or b` when `either` is True",
+   "calls": [
+    {
+     "name": "replace_text",
+     "arguments": "{\"path\":\"cron.py\",\"old\":\"def _field(text, low, high):\\n    values = set()\\n    for part in text.split(\\\",\\\"):\\n        base, slash, step = part.partition(\\\"/\\\")\\n        step = int(step) if slash else 1\\n        if step < 1:\\n            raise ValueError(\\\"bad step\\\")\\n        if base == \\\"*\\\":\\n            start, end = low, high\\n        elif \\\"-\\\" in base:\\n            start, end = (int(x) for x in base.split(\\\"-\\\"))\\n        else:\\n            start = int(base)\\n            end = start\\n        if start < low or end > high or start > end:\\n            raise ValueError(\\\"out of range: \\\" + part)\\n        values.update(range(start, end + 1, step))\\n    return values\",\"new\":\"def _field(text, low, high, is_dow=False):\\n    values = set()\\n    for part in text.split(\\\",\\\"):\\n        base, slash, step = part.partition(\\\"/\\\")\\n        step = int(step) if slash else 1\\n        if step < 1:\\n            raise ValueError(\\\"bad step\\\")\\n        if base == \\\"*\\\":\\n            start, end = low, high\\n        elif \\\"-\\\" in base:\\n            start, end = (int(x) for x in base.split(\\\"-\\\"))\\n        else:\\n            start = int(base)\\n            end = start\\n        if start < low or end > high or start > end:\\n            raise ValueError(\\\"out of range: \\\" + part)\\n        values.update(range(start, end + 1, step))\\n    if is_dow:\\n        if 0 in values:\\n            values.add(7)\\n        if 7 in values:\\n            values.add(0)\\n    return values\"}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 10.753461,
+   "out": 1057,
+   "in": 3246
+  },
+  {
+   "t": 24.34,
+   "tool": "replace_text",
+   "result": "replaced"
+  },
+  {
+   "t": 26.13,
+   "say": "",
+   "calls": [
+    {
+     "name": "replace_text",
+     "arguments": "{\"new\":\"    sets = []\\n    for i, (text, (low, high)) in enumerate(zip(fields, LIMITS)):\\n        if i == 4 and text.startswith(\\\"*\\\"):\\n            high = 6\\n        sets.append(_field(text, low, high, is_dow=(i == 4)))\",\"old\":\"    sets = []\\n    for i, (text, (low, high)) in enumerate(zip(fields, LIMITS)):\\n        if i == 4 and text.startswith(\\\"*\\\"):\\n            high = 6\\n        sets.append(_field(text, low, high))\",\"path\":\"cron.py\"}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 1.778743,
+   "out": 167,
+   "in": 4322
+  },
+  {
+   "t": 26.13,
+   "tool": "replace_text",
+   "result": "replaced"
+  },
+  {
+   "t": 27.08,
+   "say": "Now fix the `_hit` function to use `or` when `either` is True:",
+   "calls": [
+    {
+     "name": "replace_text",
+     "arguments": "{\"new\":\"    return a or b if either else a and b\",\"old\":\"    return a and b\",\"path\":\"cron.py\"}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 0.947277,
+   "out": 84,
+   "in": 4508
+  },
+  {
+   "t": 27.09,
+   "tool": "replace_text",
+   "result": "replaced"
+  },
+  {
+   "t": 27.43,
+   "say": "Now let's run the tests:",
+   "calls": [
+    {
+     "name": "run_tests",
+     "arguments": "{}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 0.337966,
+   "out": 23,
+   "in": 4611
+  },
+  {
+   "t": 27.48,
+   "tool": "run_tests",
+   "result": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+  },
+  {
+   "t": 28.05,
+   "say": "All tests pass. Let me verify the fix by reviewing the final code:",
+   "calls": [
+    {
+     "name": "read_file",
+     "arguments": "{\"path\":\"cron.py\"}"
+    }
+   ],
+   "finish": "tool_calls",
+   "model_s": 0.562562,
+   "out": 42,
+   "in": 4670
+  },
+  {
+   "t": 28.05,
+   "tool": "read_file",
+   "result": "from datetime import datetime, timedelta\n\nLIMITS = [(0, 59), (0, 23), (1, 31), (1, 12), (0, 7)]\n\n\ndef _field(text, low, high, is_dow=False):\n    values = set()\n    for part in text.split(\",\"):\n        base, slash, step = part.partition(\"/\")\n        step = int(step) if slash else 1\n        if step < 1:\n            raise ValueError(\"bad step\")\n        if base == \"*\":\n            start, end = low, high\n        elif \"-\" in base:\n            start, end = (int(x) for x in base.split(\"-\"))\n        else:\n            start = int(base)\n            end = start\n        if start < low or end > high or start > end:\n            raise ValueError(\"out of range: \" + part)\n        values.update(range(start, end + 1, step))\n    if is_dow:\n        if 0 in values:\n            values.add(7)\n        if 7 in values:\n            values.add(0)\n    return values\n\n\ndef _parse(expr):\n    fields = expr.split()\n    if len(fields) != 5:\n        raise ValueError(\"need five fields\")\n    sets = []\n    for i, (text, (low, high)) in enumerate(zip(fields, LIMITS)):\n        if i == 4 and text.startswith(\"*\"):\n            high = 6\n        sets.append(_field(text, low, high, is_dow=(i == 4)))\n    either = not fields[2].startswith(\"*\") and not fields[4].startswith(\"*\")\n    return sets, either\n\n\ndef _hit(parsed, dt):\n    (minute, hour, dom, month, dow), either = parsed\n    if dt.minute not in minute or dt.hour not in hour or dt.month not in month:\n        return False\n    a = dt.day in dom\n    b = dt.isoweekday() % 7 in dow\n    return a or b if either else a and b\n\n\ndef matches(expr, dt):\n    return _hit(_parse(expr), dt)\n\n\ndef next_run(expr, dt):\n    parsed = _parse(expr)\n    (minute, hour, dom, month, dow), either = parsed\n    t = dt.replace(second=0, microsecond=0)\n    limit = dt + timedelta(days=5 * 366)\n    while t <= limit:\n        if t.month not in month:\n            t = (t.replace(day=1, hour=0, minute=0) + timedelta(days=32)).replace(day=1)\n        elif not _hit((({t.minute}, {t.hour}, dom, month, dow), either), t):\n            t = t.replace(hour=0, minute=0) + timedelta(days=1)\n        elif t.hour not in hour:\n            t = t.replace(minute=0) + timedelta(hours=1)\n        elif t.minute not in minute:\n            t += timedelta(minutes=1)\n        else:\n            return t\n    raise ValueError(\"never fires\")\n"
+  },
+  {
+   "t": 30.61,
+   "say": "The fixes are:\n\n1. **Day-of-week 0\u21947 equivalence**: When building the day-of-week set in `_field`, if 0 is present, add 7, and if 7 is present, add 0. This ensures that `6-7` matches both Saturday (6) and Sunday (7/0), since `isoweekday() % 7` maps Sunday to 0.\n\n2. **Either/or logic for day matching**: In `_hit`, when both day-of-month and day-of-week are restricted (neither is `*`), the job fires if *either* matches (`a or b`). Otherwise, both must match (`a and b`).\n\nSummary: Two bugs were fixed \u2014 the day-of-week field didn't handle the 0\u21947 Sunday equivalence (causing `6-7` to miss Sunday), and the \"either\" condition for dom/dow matching was ignored (always requiring both to match). All tests now pass.",
+   "calls": [],
+   "finish": "stop",
+   "model_s": 2.5471570000000003,
+   "out": 207,
+   "in": 5422
+  }
+ ]
+}
